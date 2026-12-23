@@ -54,3 +54,10 @@ await Promise.all(Array.from({length:4},async()=>{while(cursor<files.length){con
 }}));
 if(pages!==expectedPages)throw Error('Public page count differs: '+pages+' / '+expectedPages);
 console.log(JSON.stringify({faviconSite:config.domain,pages,changed,previouslyMissing:added,onlyFaviconTagsChanged:true,bodyAndSeoPreserved:true}));
+
+if (!process.argv.includes('--apply-only')) {
+  const result = spawnSync(process.platform === 'win32' ? 'python' : 'python3',
+    ['-X', 'utf8', path.join(root, 'tools/local-address/local_facts.py'), output, config.domain],
+    {cwd:root, stdio:'inherit'});
+  if (result.status !== 0) throw result.error || Error('Local branch facts verification failed');
+}
