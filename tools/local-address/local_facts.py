@@ -301,5 +301,7 @@ def publish(output,host):
     assert [u.text for u in ET.fromstring(result).findall('{*}url/{*}loc')]==urls
     xml.write_bytes(result.encode('utf8'))
     print('Local facts reviewed',len(paths),'edited',len(changes))
+    from grade_answer import publish as publish_grades
+    publish_grades(output)
 
 if __name__=='__main__':publish(Path(sys.argv[1]),sys.argv[2])
