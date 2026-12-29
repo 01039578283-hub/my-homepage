@@ -107,3 +107,5 @@ def publish(output):
     print('Checked grade guidance',len(paths))
     from study_paths import publish as publish_study_paths
     publish_study_paths(output)
+    from family_path import publish as publish_family_paths
+    publish_family_paths(output)
