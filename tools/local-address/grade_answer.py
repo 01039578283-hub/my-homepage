@@ -109,3 +109,5 @@ def publish(output):
     publish_study_paths(output)
     from family_path import publish as publish_family_paths
     publish_family_paths(output)
+    from local_questions import publish as publish_reading
+    publish_reading(output)
